@@ -3,151 +3,521 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>French Lessons | Native Teacher</title>
+  <title>French with Emmy | Native French Teacher</title>
+  <meta name="description" content="Personalized online French lessons with Emmy, a native certified French tutor. Free PDF study guides, conversation, Business French, and DELF/DALF/TEF exam prep.">
+  <link rel="icon" type="image/svg+xml" href="images/croissant.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark-mode');
+      }
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="preload">
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Main navigation">
     <div class="nav-content">
-      <div class="nav-controls">
-        <div class="lang-switch">
-          <a href="index.html" class="active">EN</a> | 
-          <a href="it/index.html">IT</a> | 
-          <a href="fr/index.html">FR</a>
-        </div>
-        <button id="theme-toggle" aria-label="Toggle theme">
-          <i class="fa-solid fa-moon"></i>
-        </button>
-      </div>
-      <a href="index.html" class="logo">French with <span>Emmy</span></a>
-      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Apri menu">
-        <i class="fa-solid fa-bars"></i>
+      <a href="index.html" class="logo" aria-current="page">French with <span>Emmy</span></a>
+      <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
       </button>
       <ul class="nav-links">
         <li><a href="index.html#about">About Me</a></li>
         <li><a href="index.html#resources">Free Resources</a></li>
-        <li><a href="book_a_lesson.html" class="btn-nav">Book a Lesson</a>
+        <li><a href="book_a_lesson.html" class="btn-nav">Book a Lesson</a></li>
         <li><a href="articles.html">Articles</a></li>
         <li><a href="reviews.html">Reviews</a></li>
         <li><a href="cv.html">CV</a></li>
-        <li><a href="shop.html">Shop</a>
+        <li><a href="shop.html">Shop</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+      <div class="nav-controls">
+        <!-- Riattiva .lang-switch quando le cartelle it/ e fr/ saranno online
+        <div class="lang-switch">
+          <a href="index.html" class="active" aria-current="page">EN</a> |
+          <a href="it/index.html">IT</a> |
+          <a href="fr/index.html">FR</a>
+        </div>
+        -->
+        <button type="button" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
   </nav>
 
-  <section id="home" class="hero fade-in">
-    <div class="container hero-container">
-      <div class="hero-text">
-        <h1>Real French, with a Native Teacher.</h1>
-        <p>Personalized online lessons for international students. Discover the beauty of the French language with a natural and effective method.</p>
-        <div class="action-buttons">
-          <a href="book_a_lesson.html" class="btn-primary"><i class="fa-solid fa-graduation-cap"></i> Book a Lesson</a>
-          <a href="https://www.instagram.com/frenchwithemmy?stkn=OXgwd2o3MWRzeDdo" target="_blank" class="btn-outline"><i class="fa-brands fa-instagram"></i> Instagram</a>
-        </div>
-      </div>
-      <div class="hero-image">
-        <img src="images/main-photo_transparent-background.png" alt="Emmy - French Teacher">
-      </div>
-    </div>
-  </section>
-
-  <div class="stats-banner fade-in">
-    <div class="container stats-container">
-      <div class="stat-item"><h3>5000+</h3><p>Hours taught</p></div>
-      <div class="stat-item"><h3>350+</h3><p>Happy students</p></div>
-      <div class="stat-item"><h3>100%</h3><p>Personalized</p></div>
-    </div>
-  </div>
-
-  <section id="about" class="about-section fade-in">
-    <div class="container">
-      <div class="about-content">
-        <div class="about-text">
-          <h2>Bonjour! <img src="images/croissant.svg" alt="Croissant" class="decor-svg"></h2>
-          <p>I am a native French teacher. I help students overcome the conversation block, prepare for exams, or learn the language for business and travel.</p>
-          <p>In my approach, grammar is important, but oral practice is fundamental.</p>
-        </div>
-        <div class="video-wrapper">
-          <iframe src="https://www.youtube.com/embed/LV4Ck15Fng4?si=WQJhQ38B89sYE0iD" title="Presentation Video" frameborder="0" allowfullscreen></iframe>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="resources" class="freebies-section fade-in">
-    <div class="container">
-      <div class="title-flex">
-        <h2>Free Resources</h2>
-        <img src="images/baguette.svg" alt="Baguette" class="decor-svg">
-      </div>
-      <p class="section-subtitle">Not sure where to start? Download my free mini-guides.</p>
-      <div class="courses-grid">
-        <div class="freebie-card">
-          <div>
-            <i class="fa-solid fa-file-pdf freebie-icon"></i>
-            <h3>Pronunciation Guide</h3>
-            <p>The secrets to having a perfect Parisian accent in 5 pages.</p>
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-container">
+        <div class="hero-text">
+          <h1>Real French, with a Native Teacher.</h1>
+          <p>Personalized online lessons for international students. Discover the beauty of the French language with a natural and effective method.</p>
+          <div class="action-buttons">
+            <a href="book_a_lesson.html" class="btn-primary"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Book a Lesson</a>
+            <a href="https://www.instagram.com/frenchwithemmy/" target="_blank" rel="noopener noreferrer" class="btn-outline"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
           </div>
-          <a href="#" class="freebie-link">Download for free &rarr;</a>
         </div>
-        <div class="freebie-card">
-          <div>
-            <i class="fa-solid fa-book-open freebie-icon"></i>
-            <h3>50 Useful Verbs</h3>
-            <p>The most used French verbs in everyday life, already conjugated.</p>
-          </div>
-          <a href="#" class="freebie-link">Download for free &rarr;</a>
+        <div class="hero-image">
+          <img src="images/main-photo_transparent-background.png" alt="Emmy - Native French Teacher" fetchpriority="high" decoding="async">
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="courses" class="courses-section fade-in">
-    <div class="container">
-      <h2>My Courses</h2>
-      <div class="courses-grid">
-        <div class="course-card">
-          <h3>Conversation</h3>
-          <p>Get lost in chats, not in words. Lessons focused on fluency, pronunciation, and daily vocabulary.</p>
-        </div>
-        <div class="course-card">
-          <h3>DELF/DALF Certification</h3>
-          <p>Targeted preparation to pass official exams. Simulations, writing techniques, and listening exercises.</p>
-        </div>
-        <div class="course-card">
-          <h3>Business French</h3>
-          <p>French for work. How to write formal emails, conduct meetings, and tackle job interviews.</p>
-        </div>
+    <div class="stats-banner fade-in">
+      <div class="container stats-container">
+        <div class="stat-item"><h3>5000+</h3><p>Hours taught</p></div>
+        <div class="stat-item"><h3>350+</h3><p>Happy students</p></div>
+        <div class="stat-item"><h3>100%</h3><p>Personalized</p></div>
       </div>
     </div>
-  </section>
 
-  <section id="shop" class="courses-section alt-bg fade-in">
-    <div class="container">
-      <h2>Shop</h2>
-      <p class="section-subtitle">Discover my premium study materials for self-paced learning.</p>
-      <div class="courses-grid">
-        <div class="course-card">
-          <div>
-            <i class="fa-solid fa-book freebie-icon"></i>
-            <h3>E-book: Easy Grammar</h3>
-            <p>All essential grammar rules explained simply, featuring over 100 practical exercises with solutions.</p>
+    <section id="about" class="about-section fade-in">
+      <div class="container">
+
+        <!-- 1. Introduzione + Video -->
+        <div class="about-content">
+          <div class="about-text">
+            <h2>Bonjour <img src="images/croissant.svg" alt="" aria-hidden="true" width="40" height="40" class="decor-svg"></h2>
+            <p>Passionate about languages and originally from Nantes, I invite you to deepen your French learning with over nine years of experience as a certified tutor.</p>
+            <p>I’ve had the privilege of guiding students from over 50 countries, each with their own unique goals and stories. My journey is truly international: after growing up in Nantes and studying art restoration in Florence, I now live in Pavia, Italy. This bicultural background, combined with my fluency in French, English, and Italian, allows me to tailor my teaching to your specific needs. I also communicate in Spanish and have a foundation in Arabic, including the Palestinian dialect, further enhancing my ability to understand and guide you.</p>
           </div>
-          <a href="#" class="btn-primary" style="margin-top: 15px;">Buy for 15€</a>
+          <div class="video-wrapper">
+            <iframe
+              width="560"
+              height="315"
+              src="https://www.youtube-nocookie.com/embed/BF8bZhzP0g0?rel=0"
+              title="Introduction video by Emmy"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+
+        <!-- Continuazione Bio a tutta larghezza -->
+        <div class="about-bio-extended">
+          <p>Beyond technique, my teaching is rooted in human connection. It was after volunteering with two associations supporting migrants that I discovered my vocation: tutoring is not just about transferring knowledge, but about mutual enrichment. My goal is to create a supportive space where you can build confidence, develop linguistic fluency, and discover the nuances of Francophone culture.</p>
+          <p>Whether you’re preparing for an exam, refining your professional French, or simply expanding your cultural horizons, I’m here to accompany you with patience and enthusiasm.</p>
+        </div>
+
+        <!-- 2. Metodologia Pedagogica -->
+        <div class="about-block">
+          <h3 class="about-subheading"><i class="fa-solid fa-graduation-cap heading-icon" aria-hidden="true"></i>My Pedagogical Methodology: Flexibility and Personalization</h3>
+          <p class="about-lead">Every student is unique. To meet your specific needs, I have developed a comprehensive toolkit of teaching methods, complemented by training in both formal and informal education. I use Google Drive as my central hub to share presentations, exercise sheets, and progress tracking, ensuring collaborative and efficient work. My evolving lesson plan allows you to clearly visualize your progress and the steps toward your goals.</p>
+
+          <p class="methodology-intro"><strong>Here is how I adapt my lessons based on your profile:</strong></p>
+          <div class="methodology-grid">
+            <div class="method-card">
+              <h4><i class="fa-solid fa-bullseye heading-icon" aria-hidden="true"></i>Exam Preparation (DELF, DALF, TEF)</h4>
+              <p>I design a rigorous study plan rich in targeted exercises and exam simulations to guarantee optimal preparation.</p>
+            </div>
+            <div class="method-card">
+              <h4><i class="fa-solid fa-child-reaching heading-icon" aria-hidden="true"></i>Children and Teens</h4>
+              <p>My lessons are interactive and fun, structured around engaging visuals and games. This approach respects the cognitive abilities of each age group to maintain concentration and motivation.</p>
+            </div>
+            <div class="method-card">
+              <h4><i class="fa-solid fa-book-open heading-icon" aria-hidden="true"></i>Beginners and Intermediates</h4>
+              <p>I adapt a progressive curriculum that alternates between grammar, written and oral exercises, reading and listening comprehension, and interactive games. Variety in topics and activities is essential for lasting acquisition.</p>
+            </div>
+            <div class="method-card">
+              <h4><i class="fa-solid fa-comments heading-icon" aria-hidden="true"></i>Advanced Levels</h4>
+              <p>For those wishing to refine their spoken expression, I integrate authentic materials (news articles, literary excerpts, videos) on topics that you are passionate about. The goal is to develop a rich and nuanced vocabulary suitable for all everyday and professional situations.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Filosofia & Perché un tutor -->
+        <div class="about-two-cols">
+          <div class="about-info-card">
+            <h3><i class="fa-solid fa-handshake heading-icon" aria-hidden="true"></i>Your Success, My Priority</h3>
+            <p>My philosophy is built on constant dialogue. I systematically ask my students to express their needs, expectations, and interests. It is this active listening that allows me to adjust my method in real-time and accompany you with the utmost kindness toward mastery of the French language.</p>
+
+            <h3 class="subheading-spaced"><i class="fa-solid fa-compass heading-icon" aria-hidden="true"></i>Why learn with a tutor?</h3>
+            <p>Having learned several foreign languages myself (Italian, Spanish, Arabic) throughout my life, I am fully aware of the challenges of self-study. When learning alone, progress can seem vague: without a clear structure or expert feedback, even the smallest difficulty can quickly become a source of discouragement, making the task feel insurmountable.</p>
+            <p>Having an experienced tutor changes the game. It allows you to set up a precise learning plan, clearly visualize the steps to take, and maintain constant motivation thanks to supportive follow-up.</p>
+          </div>
+
+          <div class="about-info-card highlight-card">
+            <h3><i class="fa-solid fa-layer-group heading-icon" aria-hidden="true"></i>A Complete Learning Environment</h3>
+            <p>By choosing to take a course with me, you benefit from:</p>
+            <ul class="benefits-list">
+              <li>A personalized study plan adapted to your goals and your pace</li>
+              <li>Detailed presentations on grammar, vocabulary, and culture</li>
+              <li>Access to several French textbooks in PDF format and a variety of exercise sheets</li>
+              <li>A selection of external resources for those who wish to deepen their learning independently</li>
+              <li>A unique perspective on French culture and current societal issues</li>
+              <li>And above all, plenty of encouragement to help you move forward with confidence!</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 4. Call to Action finale -->
+        <div class="about-cta">
+          <h3>Ready to start?</h3>
+          <p>Don't hesitate to send me a message before booking your trial lesson. I like to take the time to get to know my future students, understand their expectations, and discuss their goals before our first session. This is the best way to guarantee that our lessons will be a success.</p>
+          <p class="see-you"><strong>See you very soon!</strong></p>
+          <div class="about-cta-buttons">
+            <a href="mailto:nicolleemmy@gmail.com" class="btn-primary"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Send me a message</a>
+            <a href="book_a_lesson.html" class="btn-outline"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Book a Trial Lesson</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FREE RESOURCES (9 PDF GUIDES) -->
+    <section id="resources" class="freebies-section">
+      <div class="container fade-in">
+        <div class="title-flex">
+          <h2>Free Resources</h2>
+          <img src="images/baguette.svg" alt="" aria-hidden="true" width="40" height="40" class="decor-svg">
+        </div>
+        <p class="section-subtitle">Not sure where to start? Explore and download my 9 free beginner-friendly PDF study guides — step by step, from pronunciation to core grammar.</p>
+
+        <div class="resources-grid">
+          <!-- 1. French Pronunciation -->
+          <article class="resource-card">
+            <div class="resource-preview">
+              <div class="resource-preview-top">
+                <span class="resource-num">Guide 01</span>
+                <span class="resource-meta"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> 42 pages</span>
+              </div>
+              <div class="resource-visual" aria-hidden="true">
+                <i class="fa-solid fa-volume-high"></i>
+              </div>
+              <div class="resource-preview-chips">
+                <span>Alphabet</span>
+                <span>Nasal vowels</span>
+                <span>Silent letters</span>
+              </div>
+            </div>
+            <div class="resource-body">
+              <h3>French Pronunciation Guide</h3>
+              <p class="resource-fr-title">La prononciation du français</p>
+              <p class="resource-desc">Master the 26 letters, oral &amp; nasal vowels, tricky consonants (<em>c, ç, g, gn, ill</em>), silent endings, liaisons, and tonic stress.</p>
+            </div>
+            <div class="resource-actions">
+              <a href="resources/01-french-pronunciation.pdf" target="_blank" rel="noopener noreferrer" class="resource-link">
+                <i class="fa-regular fa-eye" aria-hidden="true"></i> Preview
+              </a>
+              <a href="resources/01-french-pronunciation.pdf" download class="resource-link resource-download">
+                <i class="fa-solid fa-download" aria-hidden="true"></i> Download PDF
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. The R Sound -->
+          <article class="resource-card">
+            <div class="resource-preview">
+              <div class="resource-preview-top">
+                <span class="resource-num">Guide 02</span>
+                <span class="resource-meta"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> 7 pages</span>
+              </div>
+              <div class="resource-visual" aria-hidden="true">
+                <i class="fa-solid fa-microphone-lines"></i>
+              </div>
+              <div class="resource-preview-chips">
+                <span>Tongue tips</span>
+                <span>30s drills</span>
+                <span>Virelangues</span>
+              </div>
+            </div>
+            <div class="resource-body">
+              <h3>Mastering the French “R” Sound</h3>
+              <p class="resource-fr-title">Prononcer le son « R » en français</p>
+              <p class="resource-desc">Clear throat and tongue-placement cues, daily 30-second drills, practice words, and fun French tongue twisters to train your ear.</p>
+            </div>
+            <div class="resource-actions">
+              <a href="resources/02-the-r-sound.pdf" target="_blank" rel="noopener noreferrer" class="resource-link">
+                <i class="fa-regular fa-eye" aria-hidden="true"></i> Preview
+              </a>
+              <a href="resources/02-the-r-sound.pdf" download class="resource-link resource-download">
+                <i class="fa-solid fa-download" aria-hidden="true"></i> Download PDF
+              </a>
+            </div>
+          </article>
+
+          <!-- 3. Introducing Yourself -->
+          <article class="resource-card">
+            <div class="resource-preview">
+              <div class="resource-preview-top">
+                <span class="resource-num">Guide 03</span>
+                <span class="resource-meta"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> 11 pages</span>
+              </div>
+              <div class="resource-visual" aria-hidden="true">
+                <i class="fa-solid fa-handshake"></i>
+              </div>
+              <div class="resource-preview-chips">
+                <span>Bonjour / Salut</span>
+                <span>Je m'appelle</span>
+                <span>Enchanté(e)</span>
+              </div>
+            </div>
+            <div class="resource-body">
+              <h3>Introducing Yourself in French</h3>
+              <p class="resource-fr-title">Se présenter en français</p>
+              <p class="resource-desc">Formal &amp; informal greetings, ways to say goodbye, talking about your name, job, and hobbies, plus polite everyday expressions.</p>
+            </div>
+            <div class="resource-actions">
+              <a href="resources/03-introducing-yourself.pdf" target="_blank" rel="noopener noreferrer" class="resource-link">
+                <i class="fa-regular fa-eye" aria-hidden="true"></i> Preview
+              </a>
+              <a href="resources/03-introducing-yourself.pdf" download class="resource-link resource-download">
+                <i class="fa-solid fa-download" aria-hidden="true"></i> Download PDF
+              </a>
+            </div>
+          </article>
+
+          <!-- 4. Simple Conversations -->
+          <article class="resource-card">
+            <div class="resource-preview">
+              <div class="resource-preview-top">
+                <span class="resource-num">Guide 04</span>
+                <span class="resource-meta"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> 3 pages</span>
+              </div>
+              <div class="resource-visual" aria-hidden="true">
+                <i class="fa-solid fa-comments"></i>
+              </div>
+              <div class="resource-preview-chips">
+                <span>Tu vs. Vous</span>
+                <span>Key Q&amp;A</span>
+                <span>Moi aussi</span>
+              </div>
+            </div>
+            <div class="resource-body">
+              <h3>Having Simple Conversations</h3>
+              <p class="resource-fr-title">Discuter en français</p>
+              <p class="resource-desc">A handy cheat sheet of essential everyday questions (casual <em>tu</em> and formal <em>vous</em>) paired with natural responses to keep chats flowing.</p>
+            </div>
+            <div class="resource-actions">
+              <a href="resources/04-simple-conversations.pdf" target="_blank" rel="noopener noreferrer" class="resource-link">
+                <i class="fa-regular fa-eye" aria-hidden="true"></i> Preview
+              </a>
+              <a href="resources/04-simple-conversations.pdf" download class="resource-link resource-download">
+                <i class="fa-solid fa-download" aria-hidden="true"></i> Download PDF
+              </a>
+            </div>
+          </article>
+
+          <!-- 5. Talking About Preferences -->
+          <article class="resource-card">
+            <div class="resource-preview">
+              <div class="resource-preview-top">
+                <span class="resource-num">Guide 05</span>
+                <span class="resource-meta"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> 7 pages</span>
+              </div>
+              <div class="resource-visual" aria-hidden="true">
+                <i class="fa-solid fa-heart"></i>
+              </div>
+              <div class="resource-preview-chips">
+                <span>J'adore</span>
+                <span>J'aime bien</span>
+                <span>Je déteste</span>
+              </div>
+            </div>
+            <div class="resource-body">
+              <h3>Talking About Preferences</h3>
+              <p class="resource-fr-title">J’aime / Je n’aime pas</p>
+              <p class="resource-desc">Express your likes and dislikes with nuance—from <em>j’adore</em> to <em>je déteste</em>—and ask others about their favorite foods, colors, and hobbies.</p>
+            </div>
+            <div class="resource-actions">
+              <a href="resources/05-preferences.pdf" target="_blank" rel="noopener noreferrer" class="resource-link">
+                <i class="fa-regular fa-eye" aria-hidden="true"></i> Preview
+              </a>
+              <a href="resources/05-preferences.pdf" download class="resource-link resource-download">
+                <i class="fa-solid fa-download" aria-hidden="true"></i> Download PDF
+              </a>
+            </div>
+          </article>
+
+          <!-- 6. Feminine & Masculine -->
+          <article class="resource-card">
+            <div class="resource-preview">
+              <div class="resource-preview-top">
+                <span class="resource-num">Guide 06</span>
+                <span class="resource-meta"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> 10 pages</span>
+              </div>
+              <div class="resource-visual" aria-hidden="true">
+                <i class="fa-solid fa-venus-mars"></i>
+              </div>
+              <div class="resource-preview-chips">
+                <span>le / la</span>
+                <span>Job titles</span>
+                <span>Countries</span>
+              </div>
+            </div>
+            <div class="resource-body">
+              <h3>Feminine &amp; Masculine Nouns</h3>
+              <p class="resource-fr-title">Le féminin et le masculin en français</p>
+              <p class="resource-desc">Learn how to spot noun gender through articles and endings, plus rules for animals, modern job titles, countries, and languages.</p>
+            </div>
+            <div class="resource-actions">
+              <a href="resources/06-feminine-masculine.pdf" target="_blank" rel="noopener noreferrer" class="resource-link">
+                <i class="fa-regular fa-eye" aria-hidden="true"></i> Preview
+              </a>
+              <a href="resources/06-feminine-masculine.pdf" download class="resource-link resource-download">
+                <i class="fa-solid fa-download" aria-hidden="true"></i> Download PDF
+              </a>
+            </div>
+          </article>
+
+          <!-- 7. Plurals -->
+          <article class="resource-card">
+            <div class="resource-preview">
+              <div class="resource-preview-top">
+                <span class="resource-num">Guide 07</span>
+                <span class="resource-meta"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> 6 pages</span>
+              </div>
+              <div class="resource-visual" aria-hidden="true">
+                <i class="fa-solid fa-layer-group"></i>
+              </div>
+              <div class="resource-preview-chips">
+                <span>-s</span>
+                <span>-x (-eau, -eu)</span>
+                <span>-al → -aux</span>
+              </div>
+            </div>
+            <div class="resource-body">
+              <h3>French Plurals Made Simple</h3>
+              <p class="resource-fr-title">Le pluriel en français</p>
+              <p class="resource-desc">Understand standard <em>-s</em> plurals, <em>-x</em> and <em>-aux</em> transformations, irregular exceptions (<em>œil → yeux</em>), and test yourself with a short quiz.</p>
+            </div>
+            <div class="resource-actions">
+              <a href="resources/07-french-plurals.pdf" target="_blank" rel="noopener noreferrer" class="resource-link">
+                <i class="fa-regular fa-eye" aria-hidden="true"></i> Preview
+              </a>
+              <a href="resources/07-french-plurals.pdf" download class="resource-link resource-download">
+                <i class="fa-solid fa-download" aria-hidden="true"></i> Download PDF
+              </a>
+            </div>
+          </article>
+
+          <!-- 8. Numbers -->
+          <article class="resource-card">
+            <div class="resource-preview">
+              <div class="resource-preview-top">
+                <span class="resource-num">Guide 08</span>
+                <span class="resource-meta"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> 43 pages</span>
+              </div>
+              <div class="resource-visual" aria-hidden="true">
+                <i class="fa-solid fa-arrow-up-1-9"></i>
+              </div>
+              <div class="resource-preview-chips">
+                <span>1 – 1 billion</span>
+                <span>70 / 80 / 90</span>
+                <span>Ordinals</span>
+              </div>
+            </div>
+            <div class="resource-body">
+              <h3>French Numbers (1 to 1 Billion)</h3>
+              <p class="resource-fr-title">Les nombres en français</p>
+              <p class="resource-desc">Count confidently with liaison and silent-letter notes, the logic behind <em>soixante-dix</em> &amp; <em>quatre-vingts</em>, ordinals (1st–10th), and a bonus song.</p>
+            </div>
+            <div class="resource-actions">
+              <a href="resources/08-french-numbers.pdf" target="_blank" rel="noopener noreferrer" class="resource-link">
+                <i class="fa-regular fa-eye" aria-hidden="true"></i> Preview
+              </a>
+              <a href="resources/08-french-numbers.pdf" download class="resource-link resource-download">
+                <i class="fa-solid fa-download" aria-hidden="true"></i> Download PDF
+              </a>
+            </div>
+          </article>
+
+          <!-- 9. French Articles -->
+          <article class="resource-card">
+            <div class="resource-preview">
+              <div class="resource-preview-top">
+                <span class="resource-num">Guide 09</span>
+                <span class="resource-meta"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> 8 pages</span>
+              </div>
+              <div class="resource-visual" aria-hidden="true">
+                <i class="fa-solid fa-spell-check"></i>
+              </div>
+              <div class="resource-preview-chips">
+                <span>le / la / les</span>
+                <span>un / une / des</span>
+                <span>du / de la</span>
+              </div>
+            </div>
+            <div class="resource-body">
+              <h3>French Articles Explained</h3>
+              <p class="resource-fr-title">Les articles en français</p>
+              <p class="resource-desc">Know exactly when to use definite, indefinite, and partitive articles—with real-life examples and essential rules like <em>des → de</em> and <em>du</em>.</p>
+            </div>
+            <div class="resource-actions">
+              <a href="resources/09-french-articles.pdf" target="_blank" rel="noopener noreferrer" class="resource-link">
+                <i class="fa-regular fa-eye" aria-hidden="true"></i> Preview
+              </a>
+              <a href="resources/09-french-articles.pdf" download class="resource-link resource-download">
+                <i class="fa-solid fa-download" aria-hidden="true"></i> Download PDF
+              </a>
+            </div>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section id="courses" class="courses-section fade-in">
+      <div class="container">
+        <h2>My Courses</h2>
+        <p class="section-subtitle">Tailored lessons designed around your level, pace, and goals.</p>
+        <div class="courses-grid">
+          <div class="course-card">
+            <div>
+              <h3>Conversation</h3>
+              <p>Get lost in chats, not in words. Lessons focused on fluency, pronunciation, and daily vocabulary.</p>
+            </div>
+            <a href="book_a_lesson.html" class="freebie-link">Book this course &rarr;</a>
+          </div>
+          <div class="course-card">
+            <div>
+              <h3>DELF/DALF Certification</h3>
+              <p>Targeted preparation to pass official exams. Simulations, writing techniques, and listening exercises.</p>
+            </div>
+            <a href="book_a_lesson.html" class="freebie-link">Book this course &rarr;</a>
+          </div>
+          <div class="course-card">
+            <div>
+              <h3>Business French</h3>
+              <p>French for work. How to write formal emails, conduct meetings, and tackle job interviews.</p>
+            </div>
+            <a href="book_a_lesson.html" class="freebie-link">Book this course &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="shop" class="courses-section alt-bg fade-in">
+      <div class="container">
+        <h2>Shop</h2>
+        <p class="section-subtitle">Discover my premium study materials for self-paced learning.</p>
+        <div class="courses-grid">
+          <div class="course-card">
+            <div>
+              <i class="fa-solid fa-book freebie-icon" aria-hidden="true"></i>
+              <h3>E-book: Easy Grammar</h3>
+              <p>All essential grammar rules explained simply, featuring over 100 practical exercises with solutions.</p>
+            </div>
+            <a href="shop.html" class="btn-primary card-cta">Buy for €15</a>
+          </div>
+        </div>
+        <div class="section-cta">
+          <a href="shop.html" class="btn-outline">View all materials in the Shop &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer id="contact">
     <div class="container footer-content">
       <h2>Ready to start?</h2>
-      <p>Contact me to schedule a free 30-minute trial lesson.</p>
+      <p>Contact me to schedule a free 25-minute trial lesson.</p>
       <a href="mailto:nicolleemmy@gmail.com" class="btn-primary">Send an Email</a>
       <p class="copyright">© 2026 French with Emmy. All rights reserved. | Made by Kostas B.</p>
     </div>

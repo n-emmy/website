@@ -4,97 +4,288 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Book a Lesson | French with Emmy</title>
+  <meta name="description" content="Book a free 25-minute trial lesson or choose a 50-minute French lesson package with Emmy. Flexible scheduling, transparent rates, and personalized materials.">
+  <link rel="icon" type="image/svg+xml" href="images/croissant.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark-mode');
+      }
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="preload">
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Main navigation">
     <div class="nav-content">
-      <div class="nav-controls">
-        <div class="lang-switch">
-          <a href="book_a_lesson.html" class="active">EN</a> | 
-          <a href="it/book_a_lesson.html">IT</a> | 
-          <a href="fr/book_a_lesson.html">FR</a>
-        </div>
-        <button id="theme-toggle" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
-      </div>
       <a href="index.html" class="logo">French with <span>Emmy</span></a>
-      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Apri menu">
-        <i class="fa-solid fa-bars"></i>
+      <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
       </button>
       <ul class="nav-links">
         <li><a href="index.html#about">About Me</a></li>
         <li><a href="index.html#resources">Free Resources</a></li>
-        <li><a href="book_a_lesson.html" class="btn-nav nav-active">Book a Lesson</a></li>
+        <li><a href="book_a_lesson.html" class="btn-nav nav-active" aria-current="page">Book a Lesson</a></li>
         <li><a href="articles.html">Articles</a></li>
         <li><a href="reviews.html">Reviews</a></li>
         <li><a href="cv.html">CV</a></li>
         <li><a href="shop.html">Shop</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+      <div class="nav-controls">
+        <!-- Riattiva .lang-switch quando le cartelle it/ e fr/ saranno online
+        <div class="lang-switch">
+          <a href="book_a_lesson.html" class="active" aria-current="page">EN</a> |
+          <a href="it/book_a_lesson.html">IT</a> |
+          <a href="fr/book_a_lesson.html">FR</a>
+        </div>
+        -->
+        <button type="button" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
   </nav>
 
-  <section class="courses-section fade-in">
-    <div class="container">
-      <h2>Book a Lesson</h2>
-      <p class="section-subtitle">Choose the package that fits your goals and start speaking French with confidence.</p>
-      
-      <!-- Sezione Istruzioni -->
-      <div style="background-color: var(--card-bg); padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px var(--shadow-color); margin-bottom: 40px; text-align: left;">
-        <h3 style="color: var(--marrone-chiaro); margin-bottom: 15px;"><i class="fa-solid fa-calendar-check"></i> How to book a lesson</h3>
-        <ol style="margin-left: 20px; margin-bottom: 20px; font-size: 1.1rem;">
-          <li style="margin-bottom: 10px;">Send the payment for your chosen lesson via <a href="https://paypal.me/IL_TUO_PAYPAL" target="_blank" style="color: var(--marrone-medio); font-weight: bold; text-decoration: underline;">PayPal</a>.</li>
-          <li style="margin-bottom: 10px;">Send me an email at <a href="mailto:nicolleemmy@gmail.com" style="color: var(--marrone-medio); font-weight: bold; text-decoration: underline;">nicolleemmy@gmail.com</a> with the payment receipt.</li>
-          <li style="margin-bottom: 10px;">I will reply with a calendar link so you can choose the date and time of our lesson!</li>
-        </ol>
-        <div style="background-color: var(--crema-scuro); padding: 15px; border-radius: 8px; border-left: 4px solid var(--marrone-chiaro);">
-          <p style="font-weight: bold; color: var(--marrone-medio); margin: 0;">
-            <i class="fa-solid fa-gift"></i> Good to know: The first 30-minute trial lesson is completely FREE! No payment is required, just send me an email to schedule it.
-          </p>
-        </div>
-      </div>
+  <main>
+    <section class="courses-section">
+      <div class="container">
+        <h1>Book a Lesson</h1>
+        <p class="section-subtitle">
+          All lessons last <strong>50 minutes</strong> and are 100% tailored to your goals — Conversation, DELF/DALF/TEF/TCF preparation, Business French, or General French.
+        </p>
 
-      <div class="courses-grid">
-        <div class="course-card">
-          <div>
-            <h3>Trial Lesson (30 min)</h3>
-            <p>Assess your level, discuss your learning objectives, and test the interactive teaching method.</p>
+        <!-- Banner Lezione di Prova Gratuita -->
+        <div class="trial-banner">
+          <div class="trial-banner-text">
+            <span class="package-badge">New Students</span>
+            <h3><i class="fa-solid fa-gift heading-icon" aria-hidden="true"></i>Free 25-minute trial lesson</h3>
+            <p>Not sure which package to choose? Start with a completely free 25-minute session to assess your level, discuss your learning goals, and test my teaching method. No payment required.</p>
           </div>
-          <a href="mailto:nicolleemmy@gmail.com?subject=Free%20Trial%20Lesson" class="btn-primary" style="margin-top: 15px;">Book for Free</a>
+          <div class="trial-banner-cta">
+            <a href="mailto:nicolleemmy@gmail.com?subject=Free%2025-Minute%20Trial%20Lesson%20Request&body=Hello%20Emmy%2C%0A%0AI%20would%20like%20to%20schedule%20my%20free%2025-minute%20trial%20lesson.%0A%0A-%20My%20current%20level%3A%20%0A-%20My%20main%20goals%3A%20%0A-%20My%20time%20zone%20%26%20general%20availability%3A%20%0A%0AThank%20you!" class="btn-primary">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i> Book Free Trial
+            </a>
+          </div>
         </div>
-        <div class="course-card">
-          <div>
-            <h3>Conversational French</h3>
-            <p>Focus on natural fluency, accent refinement, and daily vocabulary in interactive 60-minute sessions.</p>
+
+        <!-- Griglia Tariffe & Pacchetti -->
+        <div class="pricing-grid">
+          <div class="pricing-card" data-package="Single Lesson (1 × 50 min)" data-price="39">
+            <div>
+              <h3>Single Lesson</h3>
+              <p class="pricing-duration">1 lesson &middot; 50 minutes</p>
+              <div class="pricing-amount">€39</div>
+              <p class="pricing-unit">€39 per lesson</p>
+              <p class="pricing-desc">Ideal for a flexible one-off session, targeted grammar review, or interview preparation.</p>
+            </div>
+            <button type="button" class="btn-outline select-package-btn" aria-pressed="false">Select Single Lesson</button>
           </div>
-          <a href="https://paypal.me/IL_TUO_PAYPAL" target="_blank" class="btn-primary" style="margin-top: 15px;">Pay with PayPal</a>
+
+          <div class="pricing-card" data-package="5-Lesson Pack (5 × 50 min)" data-price="185">
+            <div>
+              <h3>5-Lesson Pack</h3>
+              <p class="pricing-duration">5 lessons &middot; 50 min each</p>
+              <div class="pricing-amount">€185</div>
+              <p class="pricing-unit">€37 / lesson <span class="pricing-save">Save €10</span></p>
+              <p class="pricing-desc">Great to build momentum with a personalized study plan and shared Google Drive materials.</p>
+            </div>
+            <button type="button" class="btn-outline select-package-btn" aria-pressed="false">Select 5-Lesson Pack</button>
+          </div>
+
+          <div class="pricing-card featured-package selected-package" data-package="10-Lesson Pack (10 × 50 min)" data-price="360">
+            <div>
+              <span class="package-badge">Most Popular</span>
+              <h3>10-Lesson Pack</h3>
+              <p class="pricing-duration">10 lessons &middot; 50 min each</p>
+              <div class="pricing-amount">€360</div>
+              <p class="pricing-unit">€36 / lesson <span class="pricing-save">Save €30</span></p>
+              <p class="pricing-desc">Our most popular option for steady fluency gains, structured progress tracking, or exam prep.</p>
+            </div>
+            <button type="button" class="btn-primary select-package-btn" aria-pressed="true">Selected</button>
+          </div>
+
+          <div class="pricing-card" data-package="20-Lesson Pack (20 × 50 min)" data-price="700">
+            <div>
+              <span class="package-badge">Best Value</span>
+              <h3>20-Lesson Pack</h3>
+              <p class="pricing-duration">20 lessons &middot; 50 min each</p>
+              <div class="pricing-amount">€700</div>
+              <p class="pricing-unit">€35 / lesson <span class="pricing-save">Save €80</span></p>
+              <p class="pricing-desc">Designed for long-term mastery, moving up a full CEFR level, or intensive DELF/DALF coaching.</p>
+            </div>
+            <button type="button" class="btn-outline select-package-btn" aria-pressed="false">Select 20-Lesson Pack</button>
+          </div>
         </div>
-        <div class="course-card">
-          <div>
-            <h3>DELF / DALF Exam Prep</h3>
-            <p>Structured preparation covering oral, listening, and written exam modules with dedicated feedback.</p>
+
+        <p class="pricing-legal-note">
+          All lesson packages are valid for <strong>1 year</strong> from the date of purchase. VAT not applicable (Article 293 B of the French General Tax Code — <em>TVA non applicable, art. 293 B du CGI</em>).
+        </p>
+
+        <!-- Sezione Prenotazione, Consenso Obbligatorio & Pagamento -->
+        <div id="booking-step" class="info-box booking-flow-box">
+          <h3><i class="fa-solid fa-calendar-check heading-icon" aria-hidden="true"></i>Complete Your Booking</h3>
+
+          <ol class="steps-list">
+            <li><strong>Select your package</strong> above (or adjust it below) and review the Terms &amp; Conditions.</li>
+            <li><strong>Confirm both consent boxes</strong> below and send your payment via <strong>PayPal</strong>, <strong>Wise</strong>, or <strong>Bank Transfer</strong> (payment is required prior to the lesson; any currency conversion or non-SEPA bank fees are covered by the student).</li>
+            <li><strong>Send your confirmation email</strong> with the payment receipt to <a href="mailto:nicolleemmy@gmail.com" class="text-link">nicolleemmy@gmail.com</a> — I will reply with your private <strong>Calendly</strong> link to book your time slots.</li>
+          </ol>
+
+          <div class="booking-checkout-panel" id="booking-consent-box">
+            <div class="selected-package-bar">
+              <label for="package-select"><strong>Selected option:</strong></label>
+              <select id="package-select" class="package-select">
+                <option value="Single Lesson (1 × 50 min)" data-price="39">Single Lesson (1 × 50 min) — €39</option>
+                <option value="5-Lesson Pack (5 × 50 min)" data-price="185">5-Lesson Pack (5 × 50 min) — €185 (€37/lesson)</option>
+                <option value="10-Lesson Pack (10 × 50 min)" data-price="360" selected>10-Lesson Pack (10 × 50 min) — €360 (€36/lesson)</option>
+                <option value="20-Lesson Pack (20 × 50 min)" data-price="700">20-Lesson Pack (20 × 50 min) — €700 (€35/lesson)</option>
+              </select>
+            </div>
+
+            <!-- Caselle di Consenso Obbligatorie -->
+            <div class="consent-group">
+              <label class="consent-checkbox" for="accept-cgv">
+                <input type="checkbox" id="accept-cgv" required>
+                <span>
+                  I have read and accept the <a href="#cgv" id="open-cgv-link" class="text-link">Terms &amp; Conditions of Sale (CGV)</a>, including the cancellation policy and the 1-year validity period.
+                </span>
+              </label>
+
+              <label class="consent-checkbox" for="accept-withdrawal">
+                <input type="checkbox" id="accept-withdrawal" required>
+                <span>
+                  <strong>EU Right of Withdrawal Waiver:</strong> I agree that the service begins before the end of the 14-day withdrawal period and I expressly waive my right of withdrawal.
+                </span>
+              </label>
+            </div>
+
+            <p id="consent-warning" class="consent-warning" role="alert" aria-live="polite"></p>
+
+            <!-- Pulsanti di Pagamento (sbloccati dopo il consenso) -->
+            <div class="payment-actions">
+              <a
+                id="btn-paypal"
+                href="https://paypal.me/winunah/360EUR"
+                data-base-url="https://paypal.me/winunah"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary payment-btn is-disabled"
+                aria-disabled="true">
+                <i class="fa-brands fa-paypal" aria-hidden="true"></i> Pay €360 with PayPal
+              </a>
+              <!-- TODO: Decommenta questo pulsante appena sostituisci IL_TUO_WISE con il tuo link Wise reale
+              <a
+                id="btn-wise"
+                href="https://wise.com/pay/me/IL_TUO_WISE"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline payment-btn is-disabled"
+                aria-disabled="true">
+                <i class="fa-solid fa-money-bill-transfer" aria-hidden="true"></i> Pay €360 via Wise
+              </a>
+              -->
+              <a
+                id="btn-bank-email"
+                href="mailto:nicolleemmy@gmail.com"
+                class="btn-outline payment-btn is-disabled"
+                aria-disabled="true">
+                <i class="fa-solid fa-building-columns" aria-hidden="true"></i> Bank Transfer / Wise / Send Receipt
+              </a>
+            </div>
+
+            <p class="payment-helper-note">
+              <i class="fa-solid fa-lock" aria-hidden="true"></i> Checking both boxes unlocks the payment links and pre-fills your written confirmation in the email to Emmy.
+            </p>
           </div>
-          <a href="https://paypal.me/IL_TUO_PAYPAL" target="_blank" class="btn-primary" style="margin-top: 15px;">Pay with PayPal</a>
         </div>
-        <div class="course-card">
-          <div>
-            <h3>Business French</h3>
-            <p>Targeted coaching for professional communication, emails, meetings, and job interview prep.</p>
+
+        <!-- Politica di Cancellazione & Reciprocità -->
+        <div class="policy-section">
+          <h3 class="about-subheading"><i class="fa-solid fa-clock heading-icon" aria-hidden="true"></i>Cancellation &amp; Rescheduling Policy</h3>
+          <p class="about-lead">Modifications and cancellations must be made via your dedicated <strong>Calendly</strong> link or in writing (email / agreed messaging platform).</p>
+
+          <div class="policy-grid">
+            <div class="method-card">
+              <h4><i class="fa-solid fa-circle-check heading-icon" aria-hidden="true"></i>More than 24 hours before</h4>
+              <p>Reschedule freely at no charge. To keep scheduling fair for all students, free reschedules are limited to <strong>3 per quarter</strong> (or <strong>per block of 10 lessons</strong>); beyond that, the modified lesson is considered due.</p>
+            </div>
+            <div class="method-card">
+              <h4><i class="fa-solid fa-clock-rotate-left heading-icon" aria-hidden="true"></i>Between 12 and 24 hours before</h4>
+              <p><strong>50% refund</strong> of the lesson’s unit price (based on your chosen package), plus optional written practice exercises available upon request.</p>
+            </div>
+            <div class="method-card">
+              <h4><i class="fa-solid fa-video heading-icon" aria-hidden="true"></i>Less than 12 hours / No-show</h4>
+              <p>No refund is issued. However, you will receive a <strong>recorded substitute lesson</strong> (downloadable via SwissTransfer) along with self-study practice exercises.</p>
+            </div>
           </div>
-          <a href="https://paypal.me/IL_TUO_PAYPAL" target="_blank" class="btn-primary" style="margin-top: 15px;">Pay with PayPal</a>
+
+          <div class="callout reciprocity-callout">
+            <p><i class="fa-solid fa-handshake heading-icon" aria-hidden="true"></i>Teacher’s Reciprocity Commitment: In the exceptional event that I must cancel or reschedule a lesson less than 24 hours in advance, your lesson will be fully refunded or rescheduled, and you will receive a <strong>complimentary 25-minute bonus lesson</strong>.</p>
+          </div>
+        </div>
+
+        <!-- CGV Complete Espandibili -->
+        <div id="cgv" class="cgv-wrapper">
+          <details id="cgv-details" class="cgv-accordion">
+            <summary class="cgv-summary">
+              <span><i class="fa-solid fa-file-contract heading-icon" aria-hidden="true"></i>Full Terms &amp; Conditions of Sale (Conditions Générales de Vente — CGV)</span>
+              <i class="fa-solid fa-chevron-down cgv-chevron" aria-hidden="true"></i>
+            </summary>
+
+            <div class="cgv-content">
+              <h4>1. Purpose and Scope</h4>
+              <p>These Terms and Conditions of Sale (CGV) govern all online French lessons delivered via webcam (hereinafter “the lesson” or “the lessons”) provided by <strong>Emmylou Nicolle, French With Emmy</strong>, registered under SIRET number <strong>89363340400023</strong> (hereinafter “the Teacher”), to any student (hereinafter “the Student”).</p>
+
+              <h4>2. Pricing and Payment Terms</h4>
+              <ul>
+                <li><strong>Rates:</strong> Single 50-minute lesson: <strong>€39</strong>. 5-lesson pack (5 × 50 min): <strong>€185</strong> (€37/lesson). 10-lesson pack (10 × 50 min): <strong>€360</strong> (€36/lesson). 20-lesson pack (20 × 50 min): <strong>€700</strong> (€35/lesson). VAT is not applicable (Article 293 B of the French General Tax Code — <em>TVA non applicable, art. 293 B du CGI</em>).</li>
+                <li><strong>Advance payment:</strong> Payment must be completed <strong>before the lesson takes place</strong>. Bookings are confirmed only upon effective receipt of funds by the Teacher.</li>
+                <li><strong>Accepted payment methods:</strong> PayPal, Wise, or bank transfer. Any currency conversion charges or non-SEPA bank transfer fees remain the sole responsibility of the Student.</li>
+                <li><strong>Validity period:</strong> Lesson packages are valid for <strong>one (1) year</strong> from the date of purchase.</li>
+              </ul>
+
+              <h4>3. Right of Withdrawal (Students Residing in the European Union)</h4>
+              <p>In accordance with European consumer legislation, Students who qualify as consumers have a 14-day period to exercise their right of withdrawal.</p>
+              <p>However, by booking a lesson scheduled to take place <strong>before the end of this 14-day period</strong>, the Student expressly requests immediate performance of the service and explicitly acknowledges that they <strong>waive their right of withdrawal</strong> once the lesson is booked.</p>
+
+              <h4>4. Cancellation and Rescheduling Policy</h4>
+              <p>Any modification or cancellation of a lesson must be submitted through the dedicated Calendly booking platform or notified in writing (by email or agreed messaging channel) within the following timeframes:</p>
+              <ul>
+                <li><strong>More than 24 hours before the lesson:</strong> Free rescheduling, limited to a maximum of <strong>3 free reschedules per quarter</strong> (or <em>per block of 10 lessons</em>). Beyond this limit, the modified lesson will be considered due.</li>
+                <li><strong>Between 12 and 24 hours before the lesson:</strong> The Student will be refunded <strong>50% of the lesson’s unit price</strong> (depending on the package purchased) and may request supplementary written practice exercises.</li>
+                <li><strong>Less than 12 hours before the lesson (or no-show):</strong> No refund will be issued. In return, the Teacher will send the Student a <strong>recorded substitute lesson</strong> (downloadable via the secure service SwissTransfer) together with self-study practice exercises.</li>
+              </ul>
+
+              <h4>5. Teacher’s Reciprocity Commitment</h4>
+              <p>In the exceptional event that the Teacher must cancel or reschedule a lesson less than 24 hours in advance, the canceled lesson will be fully refunded or rescheduled, and an additional <strong>25-minute lesson will be offered free of charge</strong> as commercial compensation.</p>
+
+              <h4>6. Refunds</h4>
+              <p>If the Student does not schedule all lessons in their package within one (1) year from the date of purchase, no refund will be issued for unused lessons.</p>
+
+              <h4>7. Governing Law and Disputes</h4>
+              <p>These Terms and Conditions of Sale are governed by <strong>French law</strong>. In the event of a dispute between the Student and the Teacher, and failing an amicable settlement, the competent court shall be that of the Teacher’s registered place of business (France).</p>
+
+              <h4>8. Intellectual Property</h4>
+              <p>All documents, exercises, course materials, and video recordings provided by the Teacher remain her exclusive intellectual property. Any reproduction, distribution, or commercial exploitation without the Teacher’s prior written consent is strictly prohibited.</p>
+
+              <h4>9. Personal Data Protection (GDPR / RGPD)</h4>
+              <p>The personal information requested from the Student is necessary to process bookings and deliver lessons. The Teacher undertakes to safeguard the confidentiality of this data in compliance with the General Data Protection Regulation (GDPR / RGPD).</p>
+            </div>
+          </details>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer id="contact">
     <div class="container footer-content">
       <h2>Ready to start?</h2>
-      <p>Contact me to schedule a free 30-minute trial lesson.</p>
+      <p>Contact me to schedule a free 25-minute trial lesson.</p>
       <a href="mailto:nicolleemmy@gmail.com" class="btn-primary">Send an Email</a>
       <p class="copyright">© 2026 French with Emmy. All rights reserved. | Made by Kostas B.</p>
     </div>

@@ -4,65 +4,88 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Curriculum Vitae | French with Emmy</title>
+  <meta name="description" content="Explore Emmy's education, certifications, and over 9 years of French teaching experience with 5,000+ hours taught to international students.">
+  <link rel="icon" type="image/svg+xml" href="images/croissant.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark-mode');
+      }
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="preload">
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Main navigation">
     <div class="nav-content">
-      <div class="nav-controls">
-        <div class="lang-switch">
-          <a href="cv.html" class="active">EN</a> | 
-          <a href="it/cv.html">IT</a> | 
-          <a href="fr/cv.html">FR</a>
-        </div>
-        <button id="theme-toggle" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
-      </div>
       <a href="index.html" class="logo">French with <span>Emmy</span></a>
-      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Apri menu">
-        <i class="fa-solid fa-bars"></i>
+      <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
       </button>
       <ul class="nav-links">
         <li><a href="index.html#about">About Me</a></li>
         <li><a href="index.html#resources">Free Resources</a></li>
-        <li><a href="book_a_lesson.html" class="btn-nav">Book a Lesson</a>
+        <li><a href="book_a_lesson.html" class="btn-nav">Book a Lesson</a></li>
         <li><a href="articles.html">Articles</a></li>
         <li><a href="reviews.html">Reviews</a></li>
-        <li><a href="cv.html" class="nav-active">CV</a></li>
-        <li><a href="shop.html">Shop</a>
+        <li><a href="cv.html" class="nav-active" aria-current="page">CV</a></li>
+        <li><a href="shop.html">Shop</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+      <div class="nav-controls">
+        <!-- Riattiva .lang-switch quando le cartelle it/ e fr/ saranno online
+        <div class="lang-switch">
+          <a href="cv.html" class="active" aria-current="page">EN</a> |
+          <a href="it/cv.html">IT</a> |
+          <a href="fr/cv.html">FR</a>
+        </div>
+        -->
+        <button type="button" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
   </nav>
 
-  <section class="about-section fade-in">
-    <div class="container">
-      <h2 style="font-size: 2.5rem; text-align: center; margin-bottom: 30px;">Curriculum Vitae</h2>
-      
-      <div style="background-color: var(--card-bg); padding: 40px; border-radius: 12px; box-shadow: 0 5px 15px var(--shadow-color); margin-bottom: 30px;">
-        <h3 style="color: var(--marrone-chiaro); margin-bottom: 15px;"><i class="fa-solid fa-graduation-cap"></i> Education & Certifications</h3>
-        <p><strong>Master’s Degree in Applied Foreign Languages (FLE)</strong> — Sorbonne University (Paris)</p>
-        <p><strong>DAEFLE Certification</strong> — Alliance Française</p>
-      </div>
+  <main>
+    <section class="about-section">
+      <div class="container">
+        <h1 class="page-title">Curriculum Vitae</h1>
 
-      <div style="background-color: var(--card-bg); padding: 40px; border-radius: 12px; box-shadow: 0 5px 15px var(--shadow-color); margin-bottom: 30px;">
-        <h3 style="color: var(--marrone-chiaro); margin-bottom: 15px;"><i class="fa-solid fa-briefcase"></i> Teaching Experience</h3>
-        <p><strong>Online French Tutor</strong> (2021 – Present)</p>
-        <p>500+ hours taught to international students on Preply and private sessions.</p>
-        <br>
-        <p><strong>French Language Instructor</strong> — Language Institute (2019 – 2021)</p>
-        <p>Prepared adult students for official DELF/DALF exams and corporate communication.</p>
+        <!-- Verifica che titoli ed esperienze qui sotto rispecchino il CV aggiornato di Emmy -->
+        <div class="info-box">
+          <h3><i class="fa-solid fa-graduation-cap heading-icon" aria-hidden="true"></i>Education &amp; Certifications</h3>
+          <div class="cv-entry">
+            <p><strong>Master’s Degree in Applied Foreign Languages (FLE)</strong> — Sorbonne University (Paris)</p>
+          </div>
+          <div class="cv-entry">
+            <p><strong>DAEFLE Certification</strong> — Alliance Française</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <h3><i class="fa-solid fa-briefcase heading-icon" aria-hidden="true"></i>Teaching Experience</h3>
+          <div class="cv-entry">
+            <p><strong>Online French Tutor</strong> (9+ years of experience)</p>
+            <p>5,000+ hours taught to international students from over 50 countries on Preply and private sessions.</p>
+          </div>
+          <div class="cv-entry">
+            <p><strong>French Language Instructor</strong> — Language Institute (2019 – 2021)</p>
+            <p>Prepared adult students for official DELF/DALF exams and corporate communication.</p>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer id="contact">
     <div class="container footer-content">
       <h2>Ready to start?</h2>
-      <p>Contact me to schedule a free 30-minute trial lesson.</p>
+      <p>Contact me to schedule a free 25-minute trial lesson.</p>
       <a href="mailto:nicolleemmy@gmail.com" class="btn-primary">Send an Email</a>
       <p class="copyright">© 2026 French with Emmy. All rights reserved. | Made by Kostas B.</p>
     </div>

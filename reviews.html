@@ -4,80 +4,242 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Reviews | French with Emmy</title>
+  <meta name="description" content="Read verified 4.9/5 student reviews from 80 learners on Preply about learning French with native tutor Emmy.">
+  <link rel="icon" type="image/svg+xml" href="images/croissant.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark-mode');
+      }
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="preload">
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Main navigation">
     <div class="nav-content">
-      <div class="nav-controls">
-        <div class="lang-switch">
-          <a href="reviews.html" class="active">EN</a> | 
-          <a href="it/reviews.html">IT</a> | 
-          <a href="fr/reviews.html">FR</a>
-        </div>
-        <button id="theme-toggle" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
-      </div>
       <a href="index.html" class="logo">French with <span>Emmy</span></a>
-      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Apri menu">
-        <i class="fa-solid fa-bars"></i>
+      <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
       </button>
       <ul class="nav-links">
         <li><a href="index.html#about">About Me</a></li>
         <li><a href="index.html#resources">Free Resources</a></li>
-        <li><a href="book_a_lesson.html" class="btn-nav">Book a Lesson</a>
+        <li><a href="book_a_lesson.html" class="btn-nav">Book a Lesson</a></li>
         <li><a href="articles.html">Articles</a></li>
-        <li><a href="reviews.html" class="nav-active">Reviews</a></li>
+        <li><a href="reviews.html" class="nav-active" aria-current="page">Reviews</a></li>
         <li><a href="cv.html">CV</a></li>
-        <li><a href="shop.html">Shop</a>
+        <li><a href="shop.html">Shop</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+      <div class="nav-controls">
+        <!-- Riattiva .lang-switch quando le cartelle it/ e fr/ saranno online
+        <div class="lang-switch">
+          <a href="reviews.html" class="active" aria-current="page">EN</a> |
+          <a href="it/reviews.html">IT</a> |
+          <a href="fr/reviews.html">FR</a>
+        </div>
+        -->
+        <button type="button" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
   </nav>
 
-  <section class="courses-section fade-in">
-    <div class="container">
-      <h2>Student Reviews</h2>
-      <p class="section-subtitle">What my students on Preply say about their learning experience.</p>
-      <div class="courses-grid">
-        <div class="course-card">
-          <div>
-            <div class="stars" style="color: #FFD700; margin-bottom: 10px;">
-              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+  <main>
+    <section class="courses-section">
+      <div class="container">
+        <h1>Student Reviews</h1>
+        <p class="section-subtitle">What my students say about learning French together — verified reviews from Preply.</p>
+
+        <!-- Riepilogo Valutazioni Preply -->
+        <div class="reviews-summary">
+          <div class="reviews-overview">
+            <div class="reviews-score-row">
+              <span class="reviews-score">4.9</span>
+              <div class="reviews-stars-block">
+                <div class="review-stars" aria-label="4.9 out of 5 stars">
+                  <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+                </div>
+                <p class="reviews-count">Based on <strong>80 reviews</strong> on Preply</p>
+              </div>
             </div>
-            <p>"Emmy is a fantastic teacher! She helped me so much with my pronunciation and fluency."</p>
-            <p style="margin-top: 15px; font-style: italic;">- Sarah, UK</p>
+            <div class="reviews-tags" aria-label="Teaching style highlights">
+              <span class="review-tag">Adaptable</span>
+              <span class="review-tag">Patient</span>
+              <span class="review-tag">Structured</span>
+              <span class="review-tag">Encouraging</span>
+            </div>
+          </div>
+
+          <div class="reviews-metrics">
+            <p class="reviews-metrics-title">Lesson ratings <span>(116 anonymous student ratings)</span></p>
+            <div class="metric-row">
+              <span class="metric-label">Reassurance</span>
+              <div class="metric-bar" aria-hidden="true"><div class="metric-fill" style="width: 98%;"></div></div>
+              <span class="metric-value">4.9</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-label">Clarity</span>
+              <div class="metric-bar" aria-hidden="true"><div class="metric-fill" style="width: 98%;"></div></div>
+              <span class="metric-value">4.9</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-label">Progress</span>
+              <div class="metric-bar" aria-hidden="true"><div class="metric-fill" style="width: 98%;"></div></div>
+              <span class="metric-value">4.9</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-label">Preparation</span>
+              <div class="metric-bar" aria-hidden="true"><div class="metric-fill" style="width: 98%;"></div></div>
+              <span class="metric-value">4.9</span>
+            </div>
           </div>
         </div>
-        <div class="course-card">
-          <div>
-            <div class="stars" style="color: #FFD700; margin-bottom: 10px;">
-              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+
+        <!-- Griglia Recensioni Studenti (ordinate dalla più recente) -->
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div>
+              <div class="review-card-top">
+                <div class="review-stars" aria-label="5 out of 5 stars">
+                  <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+                </div>
+                <i class="fa-solid fa-quote-right review-quote-icon" aria-hidden="true"></i>
+              </div>
+              <p class="review-text">“Emmy is wonderful! She adapts the lessons to your specific needs and interests by focusing on conversation, grammar, and comprehension through the use of videos, written articles, and various exercises. I feel so fortunate to have found someone who shares the same tastes in literature, art, music and social/political issues. I highly recommend her classes which are sufficiently challenging, calm, interesting and encouraging.”</p>
             </div>
-            <p>"Great lessons, very personalized. I passed my DELF B2 thanks to her preparation!"</p>
-            <p style="margin-top: 15px; font-style: italic;">- Marco, Italy</p>
-          </div>
+            <div class="review-footer">
+              <div class="review-avatar" aria-hidden="true">L</div>
+              <div class="review-meta">
+                <p class="review-author">Lezley</p>
+                <p class="review-date">December 11, 2026 &middot; Verified on Preply</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-card-top">
+                <div class="review-stars" aria-label="5 out of 5 stars">
+                  <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+                </div>
+                <i class="fa-solid fa-quote-right review-quote-icon" aria-hidden="true"></i>
+              </div>
+              <p class="review-text">“I just finished 12 sessions with Emmy and am happy to recommend her as a French tutor. She's patient and well-organized, with clear materials that are easy to review during self-study. She's also flexible enough to cover everyday French when I ask. Her teaching background and exposure to other languages help her explain grammar in a way that fits how my brain processes the language.”</p>
+            </div>
+            <div class="review-footer">
+              <div class="review-avatar" aria-hidden="true">H</div>
+              <div class="review-meta">
+                <p class="review-author">Hajar</p>
+                <p class="review-date">October 30, 2026 &middot; Verified on Preply</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-card-top">
+                <div class="review-stars" aria-label="5 out of 5 stars">
+                  <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+                </div>
+                <i class="fa-solid fa-quote-right review-quote-icon" aria-hidden="true"></i>
+              </div>
+              <p class="review-text">“Very helpful, loving our lessons VERY kind”</p>
+            </div>
+            <div class="review-footer">
+              <div class="review-avatar" aria-hidden="true">A</div>
+              <div class="review-meta">
+                <p class="review-author">Avalon</p>
+                <p class="review-date">October 13, 2026 &middot; Verified on Preply</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-card-top">
+                <div class="review-stars" aria-label="5 out of 5 stars">
+                  <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+                </div>
+                <i class="fa-solid fa-quote-right review-quote-icon" aria-hidden="true"></i>
+              </div>
+              <p class="review-text">“I have been learning French with Emmy for about 6 months now and I can feel my confidence and comprehension have improved greatly in that time. I studied French at school and again at university however Emmy has helped me understand some key grammatical aspects that never landed with me when I was studying previously. She is very patient and always well prepared for our lessons, which are varied and enjoyable. Merci beaucoup Emmy!”</p>
+            </div>
+            <div class="review-footer">
+              <div class="review-avatar" aria-hidden="true">C</div>
+              <div class="review-meta">
+                <p class="review-author">Christabel</p>
+                <p class="review-date">September 28, 2026 &middot; Verified on Preply</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-card-top">
+                <div class="review-stars" aria-label="5 out of 5 stars">
+                  <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+                </div>
+                <i class="fa-solid fa-quote-right review-quote-icon" aria-hidden="true"></i>
+              </div>
+              <p class="review-text">“I enjoy the classes with Emmy a lot, because not just does she have very good documents to study, she also explains the grammar and rules very good. Also she is very nice and I look forward to the lessons with her.”</p>
+            </div>
+            <div class="review-footer">
+              <div class="review-avatar" aria-hidden="true">J</div>
+              <div class="review-meta">
+                <p class="review-author">Jessi</p>
+                <p class="review-date">September 4, 2026 &middot; Verified on Preply</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-card-top">
+                <div class="review-stars" aria-label="5 out of 5 stars">
+                  <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+                </div>
+                <i class="fa-solid fa-quote-right review-quote-icon" aria-hidden="true"></i>
+              </div>
+              <p class="review-text">“Brilliant! She is calm, patient and excellent with how she runs a session. Very passionate about language, knows so much and is excited to share that knowledge when relevant as well. Never boring and never not learning.”</p>
+            </div>
+            <div class="review-footer">
+              <div class="review-avatar" aria-hidden="true">A</div>
+              <div class="review-meta">
+                <p class="review-author">Aurelien</p>
+                <p class="review-date">September 2, 2026 &middot; Verified on Preply</p>
+              </div>
+            </div>
+          </article>
         </div>
-        <div class="course-card">
-          <div>
-            <div class="stars" style="color: #FFD700; margin-bottom: 10px;">
-              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-            </div>
-            <p>"Learning business French with Emmy was the best choice for my career in Paris."</p>
-            <p style="margin-top: 15px; font-style: italic;">- John, USA</p>
+
+        <!-- Call to Action -->
+        <div class="about-cta">
+          <h3>Want to read more?</h3>
+          <p>Explore all 80 verified student reviews on my Preply profile, or book a free 25-minute trial lesson directly with me to get started.</p>
+          <div class="about-cta-buttons">
+            <a href="https://preply.com/en/tutor/126353" target="_blank" rel="noopener noreferrer" class="btn-outline">
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Read All 80 Reviews on Preply
+            </a>
+            <a href="book_a_lesson.html" class="btn-primary">
+              <i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Book a Free Trial
+            </a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer id="contact">
     <div class="container footer-content">
       <h2>Ready to start?</h2>
-      <p>Contact me to schedule a free 30-minute trial lesson.</p>
+      <p>Contact me to schedule a free 25-minute trial lesson.</p>
       <a href="mailto:nicolleemmy@gmail.com" class="btn-primary">Send an Email</a>
       <p class="copyright">© 2026 French with Emmy. All rights reserved. | Made by Kostas B.</p>
     </div>
